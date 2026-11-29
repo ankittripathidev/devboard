@@ -84,20 +84,10 @@ jobs:
           go-version-file: ./backend/go.mod
           cache-dependency-path: ./backend/go.sum
 
-      # Check Go formatting without modifying files
+      # Run Go Formatter
       - name: Check Go Formatting
         run: go fmt ./...
-        working-directory: ./backend
-        # run: |
-        #   files=$(gofmt -l .)
-
-        #   if [ -n "$files" ]; then
-        #     echo "The following files need formatting:"
-        #     echo "$files"
-        #     exit 1
-        #   fi
-
-        #   echo "All Go files are properly formatted!"
+        working-directory: ./backend 
 
       # Lint
       - name: Go-lang Linter
@@ -135,11 +125,11 @@ jobs:
   # ==========================================
   # JOB 3: DEPLOY
   # ==========================================
-  deploy:
-    name: Deploy Application
-    needs:
-      - frontend-build
-      - backend-build
-    uses: ./.github/workflows/cd.yml
-    secrets: inherit
+  # deploy:
+    # name: Deploy Application
+    # needs:
+      # - frontend-build
+      # - backend-build
+    # uses: ./.github/workflows/cd.yml
+    # secrets: inherit
     
