@@ -7,9 +7,6 @@ name: CD
 on:
   workflow_call:
 
-# Minimum permissions
-# permissions:
-  # contents: read
 
 # Jobs
 jobs:
