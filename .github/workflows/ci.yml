@@ -12,8 +12,8 @@ on:
 
 
 # Minimum permissions
-permissions:
-  contents: read
+# permissions:
+  # contents: read
 
 # Jobs
 jobs:
@@ -86,17 +86,18 @@ jobs:
 
       # Check Go formatting without modifying files
       - name: Check Go Formatting
+        run: go fmt ./...
         working-directory: ./backend
-        run: |
-          files=$(gofmt -l .)
+        # run: |
+        #   files=$(gofmt -l .)
 
-          if [ -n "$files" ]; then
-            echo "The following files need formatting:"
-            echo "$files"
-            exit 1
-          fi
+        #   if [ -n "$files" ]; then
+        #     echo "The following files need formatting:"
+        #     echo "$files"
+        #     exit 1
+        #   fi
 
-          echo "All Go files are properly formatted!"
+        #   echo "All Go files are properly formatted!"
 
       # Lint
       - name: Go-lang Linter

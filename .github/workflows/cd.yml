@@ -8,8 +8,8 @@ on:
   workflow_call:
 
 # Minimum permissions
-permissions:
-  contents: read
+# permissions:
+  # contents: read
 
 # Jobs
 jobs:
