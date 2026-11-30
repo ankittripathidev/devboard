@@ -11,7 +11,7 @@ on:
     branches:
       - advanced
     paths-ignore:
-      - '.github/workflows/**'
+      - '.github/workflows/cd.yml**'
 
 # Jobs
 jobs:
