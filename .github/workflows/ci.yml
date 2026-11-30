@@ -1,5 +1,6 @@
-# Goal: Lint, Test, Build Frontend & Backend
-# Then Push Docker Images to DockerHub
+# ===============================================================================
+# Goal: Lint, Test, Build (Frontend & Backend) & Push Docker Images to DockerHub
+# ================================================================================
 
 # Workflow Name
 name: CI
@@ -9,6 +10,8 @@ on:
   push:
     branches:
       - advanced
+    paths-ignore:
+      - '.github/workflows/**'
 
 # Jobs
 jobs:
@@ -126,4 +129,4 @@ jobs:
       - backend-build
     uses: ./.github/workflows/cd.yml
     secrets: inherit
-    
+  

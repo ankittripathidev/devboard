@@ -1,4 +1,6 @@
-# Goal: Deploy Docker images after successful CI
+# =================================================
+# Goal: Deploy Docker Images after successful CI
+# =================================================
 
 # Workflow Name
 name: CD
@@ -6,7 +8,6 @@ name: CD
 # Triggers On
 on:
   workflow_call:
-
 
 # Jobs
 jobs:
