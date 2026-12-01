@@ -128,7 +128,7 @@ jobs:
   deploy:
     name: Deploy Application
     needs:
-     - frontend-build
-     - backend-build
+      - frontend-build
+      - backend-build
     uses: ./.github/workflows/cd.yml
     secrets: inherit

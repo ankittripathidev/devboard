@@ -1,39 +1,31 @@
+# Goal: Deploy Docker images after successful CI
+
 # Workflow Name
 name: CD
 
-# Trigger
+# Triggers On
 on:
   workflow_call:
-
-# Permissions
-permissions:
-  contents: read
 
 # Jobs
 jobs:
   deploy:
-    name: Deploy Application
     runs-on: self-hosted
 
     steps:
-      # Step 1: Checkout Code
       - name: Checkout Code
         uses: actions/checkout@v7
 
-      # Step 2: Setup Environment
-      - name: Setup Environment
+      - name: Copy Example env to Main env
         run: cp .env.example .env
 
-      # Step 3: DockerHub Login
-      - name: DockerHub Login
+      - name: Docker Login
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Deploy with Docker Compose
         run: |
-          echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login \
-            -u "${{ vars.DOCKERHUB_USERNAME }}" --password-stdin
-
-      # Step 4: Pull Latest Images
-      - name: Pull Docker Images
-        run: docker compose pull
-
-      # Step 5: Deploy Application
-      - name: Deploy Application
-        run: docker compose up -d
+          docker compose pull
+          docker compose up -d
