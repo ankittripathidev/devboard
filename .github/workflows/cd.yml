@@ -1,0 +1,39 @@
+# Workflow Name
+name: CD
+
+# Trigger
+on:
+  workflow_call:
+
+# Permissions
+permissions:
+  contents: read
+
+# Jobs
+jobs:
+  deploy:
+    name: Deploy Application
+    runs-on: self-hosted
+
+    steps:
+      # Step 1: Checkout Code
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      # Step 2: Setup Environment
+      - name: Setup Environment
+        run: cp .env.example .env
+
+      # Step 3: DockerHub Login
+      - name: DockerHub Login
+        run: |
+          echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login \
+            -u "${{ vars.DOCKERHUB_USERNAME }}" --password-stdin
+
+      # Step 4: Pull Latest Images
+      - name: Pull Docker Images
+        run: docker compose pull
+
+      # Step 5: Deploy Application
+      - name: Deploy Application
+        run: docker compose up -d
