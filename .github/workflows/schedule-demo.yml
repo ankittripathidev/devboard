@@ -1,0 +1,13 @@
+name: Schedule-demo Workflow
+
+on:
+  schedule:
+    - cron: "*/5 * * *  *"
+
+jobs:
+  birthday-wish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Bithday Wish
+        run: Happy Bithday to you
