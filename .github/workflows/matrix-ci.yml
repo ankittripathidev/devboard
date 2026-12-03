@@ -3,7 +3,7 @@
 # ==========================================================
 
 # Workflow Name
-name: Matrix-CI - Build, Test & Push 
+name: CI - Build, Test & Push 
 
 # Workflow Triggers
 on:
