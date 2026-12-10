@@ -1,7 +1,7 @@
 # Goal: Deploy Docker images after successful CI
 
 # Workflow Name
-name: Matrix-CD - Deploy
+name: Matrix-CD ━━━ Deploy
 
 # Triggers 
 on:
