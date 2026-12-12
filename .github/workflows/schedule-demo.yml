@@ -1,0 +1,13 @@
+name: Scheduled ━━━ Workflow  
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Hello
+        run: echo "Hello! Scheduled workflow is running."
