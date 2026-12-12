@@ -125,12 +125,12 @@ jobs:
   # ================================================
   # JOB 4: CD - DEPLOY APPLICATION
   # ================================================
-  # deploy:
-  # name: CD - Deploy Application
-  # needs:
-  # - frontend-ci
-  # - backend-ci
-  # - docker-build-push
+  deploy:
+    name: CD - Deploy Application
+    needs:
+      - frontend-ci
+      - backend-ci
+      - docker-build-push
 
-  # uses: ./.github/workflows/matrix-cd.yml
-  # secrets: inherit
+    uses: ./.github/workflows/matrix-cd.yml
+    secrets: inherit
