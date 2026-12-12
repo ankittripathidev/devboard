@@ -3,7 +3,7 @@
 # ================================================
 
 # Workflow Name
-name: CD ━━━ Workflow
+name: Matrix-CD ━━━ Workflow
 
 # Triggers On
 on:
