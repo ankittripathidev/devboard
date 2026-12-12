@@ -1,0 +1,54 @@
+# =====================================================================
+# Goal: Install multiple version of Go & perform linting and testing
+# =====================================================================
+
+# Workflow Name
+name: Matrix-Demo  ━━━ Workflow
+
+# Triggers On
+on:
+  workflow_dispatch:
+
+# Jobs
+jobs:
+  code-format:
+    runs-on: ubuntu-latest
+    strategy:
+      # Allows all matrix jobs to run even if one version fails.
+      # True will stop other matrix jobs when one fails.
+      fail-fast: false
+      matrix:
+        go-ver: ["1.24", "1.25", "1.26"]
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: ${{ matrix.go-ver }}
+          cache-dependency-path: ./backend/go.sum
+
+      - name: Check Go Formatting
+        run: |
+          if [ -n "$(gofmt -l .)" ]; then
+            echo "Go formatting issues found!"
+            gofmt -l .
+            exit 1
+          fi
+        working-directory: ./backend
+
+      - name: Go-lang Linter
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.13
+          working-directory: ./backend
+
+      - name: Run Go Vet
+        run: go vet ./...
+        working-directory: ./backend
+
+      - name: Run Tests
+        run: go test -v -race ./...
+        working-directory: ./backend
