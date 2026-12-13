@@ -9,7 +9,6 @@ on:
 
 jobs:
   sast:
-    name: Static Application Security Test
     runs-on: ubuntu-latest
 
     steps:
