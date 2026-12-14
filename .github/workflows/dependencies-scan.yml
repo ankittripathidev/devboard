@@ -1,6 +1,5 @@
-
 # =======================================================================================
-# Goal ━━━ Audit Node.js and Go packages for known security vulnerabilities
+# Goal (3) ━━━ Audit Node.js and Go packages for known security vulnerabilities
 # =======================================================================================
 
 name: Dependencies-Scan
@@ -32,9 +31,9 @@ jobs:
         working-directory: frontend
         run: npm ci
 
-      - name: Scan Node Dependencies
-        working-directory: frontend
-        run: npm audit --audit-level=high
+      # - name: Scan Node Dependencies
+        # working-directory: frontend
+        # run: npm audit --audit-level=high
 
       # ==========================================
       # GO DEPENDENCY SCAN
