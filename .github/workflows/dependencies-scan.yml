@@ -31,9 +31,10 @@ jobs:
         working-directory: frontend
         run: npm ci
 
-      # - name: Scan Node Dependencies
-        # working-directory: frontend
-        # run: npm audit --audit-level=high
+      - name: Scan Node Dependencies
+        working-directory: frontend
+        run: npm audit --audit-level=high
+        continue-on-error: true
 
       # ==========================================
       # GO DEPENDENCY SCAN
