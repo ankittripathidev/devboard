@@ -1,11 +1,11 @@
-# ===============================================================================
+# ==============================================================================
 # Goal (1) ━━━ I have to do SAST (Static Application Security Test) for my code
-# ===============================================================================
+# ==============================================================================
 
 name: Code-Quality
 
 on:
-  workflow_call: # You can call this workflow before/after any other workflows
+  workflow_call:  # You can call this workflow before/after any other workflows
 
 jobs:
   sast:
