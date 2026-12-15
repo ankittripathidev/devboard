@@ -40,7 +40,7 @@ jobs:
         working-directory: backend
         continue-on-error: true
         # run: $HOME/go/bin/govulncheck ./... | tee ../reports/backend-govulncheck.txt
-        run: govulncheck ./... | tee /reports/backend-govulncheck.txt
+        run: govulncheck ./... | tee ,,/reports/backend-govulncheck.txt
 
 
       # ==========================================
