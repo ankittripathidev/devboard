@@ -38,7 +38,7 @@ jobs:
 
       # Install Go Vul Check
       - name: Install GoVul-Check
-        run: go install golang.org/x/vuln/cmd/govulncheck@latest
+        run: go install golang.org/x/vuln/cmd/govulncheck@v1.3.0
 
       - name: Run GoVuln-Check
         working-directory: backend
