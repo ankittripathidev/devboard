@@ -70,8 +70,7 @@ jobs:
       - name: Run NPM Security Audit
         working-directory: frontend
         continue-on-error: true
-        # run: npm audit | tee ../reports/frontend-npm-audit.txt
-        run: npm audit | tee /reports/frontend-npm-audit.txt
+        run: npm audit | tee ../reports/frontend-npm-audit.txt
 
       # ==========================================
       # UPLOAD SECURITY REPORTS
