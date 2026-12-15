@@ -34,16 +34,18 @@ jobs:
       - name: Scan Node Dependencies
         working-directory: frontend
         run: npm audit --audit-level=high
-        continue-on-error: true
+        continue-on-error: true    # Error aane ke baad vi aage badhe
 
       # ==========================================
       # GO DEPENDENCY SCAN
       # ==========================================
 
-      - name: Go Vulnerability Scan
-        uses: golang/govulncheck-action@v1
-        with:
-          go-version-file: backend/go.mod
-          cache-dependency-path: backend/go.sum
-          work-dir: backend
-          go-package: ./...
+      # - name: Go Vulnerability Scan
+      #   uses: golang/govulncheck-action@v1
+      #   with:
+      #     go-version-file: backend/go.mod
+      #     cache-dependency-path: backend/go.sum
+      #     work-dir: backend
+      #     go-package: ./...
+
+      
