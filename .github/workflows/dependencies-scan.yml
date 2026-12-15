@@ -43,7 +43,7 @@ jobs:
       - name: Run GoVuln-Check
         working-directory: backend
         run: govulncheck ./...
-        continue-on-error: true
+        # continue-on-error: true
 
       # ==========================================
       # NODE.JS DEPENDENCY SCAN
