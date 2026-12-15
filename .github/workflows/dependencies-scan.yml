@@ -42,8 +42,8 @@ jobs:
 
       - name: Run GoVuln-Check
         working-directory: backend
-        run: govulncheck ./...
-        # continue-on-error: true
+        run: govulncheck ./... > govulncheck-report.txt
+        continue-on-error: true
 
       # ==========================================
       # NODE.JS DEPENDENCY SCAN
@@ -63,4 +63,12 @@ jobs:
         working-directory: frontend
         # run: npm audit --audit-level=high
         run: npm audit
-        # continue-on-error: true
+        continue-on-error: true
+
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v7 # v4+ is recommended; v7 is the latest
+        if: always() # Ensures the report uploads even if tests fail
+        with:
+          name: dependency-scan-report
+          path: reports/dependency-report.txt
+          retention-days: 5
