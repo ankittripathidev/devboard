@@ -61,6 +61,6 @@ jobs:
 
       - name: Scan Node Dependencies
         working-directory: frontend
-        # run: npm audit --audit-level=high
-        run: npm audit
+        run: npm audit --audit-level=high
+        # run: npm audit
         # continue-on-error: true
