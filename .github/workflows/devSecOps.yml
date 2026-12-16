@@ -24,6 +24,6 @@ jobs:
 
   # Dockerfile & Image Scan
   dockerfile-and-image-scan:
-    uses: ./github/workflows/docker-scan.yml
+    uses: ./.github/workflows/docker-scan.yml
 
   
