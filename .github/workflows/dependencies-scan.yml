@@ -34,8 +34,8 @@ jobs:
 
       - name: Run NPM Vulnerability Scan
         working-directory: frontend
-        continue-on-error: true
         run: npm audit | tee ../reports/frontend-npm-audit.txt
+        # continue-on-error: true   # Error hone ke baad vi aage badho
 
       # ==========================================
       # GO DEPENDENCY SCAN
@@ -52,8 +52,8 @@ jobs:
 
       - name: Run Go-Vulnerability Check
         working-directory: backend
-        continue-on-error: true
         run: govulncheck ./... | tee ../reports/backend-govulncheck.txt
+        # continue-on-error: true
 
      
       # ==========================================
