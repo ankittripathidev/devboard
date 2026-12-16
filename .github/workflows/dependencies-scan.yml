@@ -60,10 +60,10 @@ jobs:
       # UPLOAD SECURITY REPORTS
       # ==========================================
 
-      - name: Upload Dependency Scan Reports
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: dependency-scan-report
-          path: reports/
-          retention-days: 5
+      # - name: Upload Dependency Scan Reports
+        # if: always()
+        # uses: actions/upload-artifact@v7
+        # with:
+          # name: dependency-scan-report
+          # path: reports/
+          # retention-days: 5
