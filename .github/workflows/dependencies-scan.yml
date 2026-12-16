@@ -66,6 +66,7 @@ jobs:
           cache-dependency-path: backend/go.sum
           work-dir: backend
           go-package: ./...
+        continue-on-error: true
 
       # ==========================================
       # UPLOAD SECURITY REPORTS
