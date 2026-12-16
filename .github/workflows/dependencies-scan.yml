@@ -41,14 +41,14 @@ jobs:
       # GO DEPENDENCY SCAN
       # ==========================================
 
-      # - name: Setup Go
-        # uses: actions/setup-go@v7
-        # with:
-          # go-version-file: backend/go.mod
-          # cache-dependency-path: backend/go.sum
+      - name: Setup Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
 
-      # - name: Install Govulncheck
-        # run: go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+      - name: Install Govulncheck
+        run: go install golang.org/x/vuln/cmd/govulncheck@latest
 
       # - name: Run Go-Vulnerability Scan
         # working-directory: backend
