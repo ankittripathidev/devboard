@@ -63,9 +63,11 @@ jobs:
         uses: golang/govulncheck-action@v1
         with:
           go-version-file: backend/go.mod
-          # cache-dependency-path: backend/go.sum
+          cache-dependency-path: backend/go.sum
           work-dir: backend
           go-package: ./...
+          output-format: text
+          output-file: reports/backend-govulncheck.txt
         # continue-on-error: true
 
       # ==========================================
