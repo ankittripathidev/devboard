@@ -67,7 +67,7 @@ jobs:
           work-dir: backend
           go-package: ./...
           output-format: text
-          output-file: reports/backend-govulncheck.txt
+          output-file: ../reports/backend-govulncheck.txt
         # continue-on-error: true
 
       # ==========================================
