@@ -35,7 +35,8 @@ jobs:
       - name: Run NPM Security Audit
         working-directory: frontend
         continue-on-error: true
-        run: npm audit | tee ../reports/frontend-npm-audit.txt
+        # run: npm audit | tee ../reports/frontend-npm-audit.txt
+        run: (cd frontend && npm audit) | tee reports/frontend-npm-audit.txt
 
       # ==========================================
       # GO DEPENDENCY SCAN
@@ -50,7 +51,7 @@ jobs:
       # - name: Install Govulncheck
         # run: go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
 
-      # - name: Run Go Vulnerability Scan
+      # - name: Run Go-Vulnerability Scan
         # working-directory: backend
         # continue-on-error: true
         # run: govulncheck ./... | tee ../reports/backend-govulncheck.txt
