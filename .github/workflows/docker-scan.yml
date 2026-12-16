@@ -1,0 +1,22 @@
+# =============================================================================
+# Goal (4) ━━━ To ensure the docker files & docker images are security Tested
+# =============================================================================
+
+name: Docker Scan
+
+on:
+  workflow_call: 
+
+jobs:
+  docker-file-lint-and-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Dockerfile Lint
+        uses: hadolint/hadolint-action@v3.3.0
+        with:
+          dockerfile: Dockerfile
+          recursive: true     # Finds all Dockerfiles in subdirectories
+          failure-threshold: warning    # Fails on 'error' or 'warning'

@@ -21,4 +21,9 @@ jobs:
   # Dependencies Checks
   dependency-checks:
     uses: ./.github/workflows/dependencies-scan.yml
+
+  # Dockerfile & Image Scan
+  dockerfile-and-image-scan:
+    uses: ./github/workflows/docker-scan.yml
+
   
