@@ -21,26 +21,9 @@ jobs:
       - name: Create Reports Directory
         run: mkdir -p reports
 
-
-      
-      - name: Setup Go
-        uses: actions/setup-go@v7
-        with:
-          go-version-file: backend/go.mod
-          cache-dependency-path: backend/go.sum
-
-      - name: Install Go-Vulnerability Check
-        run: go install golang.org/x/vuln/cmd/govulncheck@latest
-
-      - name: Run Go-Vulnerability Check
-        working-directory: backend
-        run: govulncheck ./... | tee ../reports/backend-govulncheck.txt
-        # continue-on-error: true
-
       # ==========================================
       # NODE.JS DEPENDENCY SCAN
       # ==========================================
-
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
@@ -51,19 +34,31 @@ jobs:
       - name: Run NPM Vulnerability Scan
         working-directory: frontend
         run: npm audit | tee ../reports/frontend-npm-audit.txt
-        # continue-on-error: true   # Error hone ke baad vi aage badho
+        # continue-on-error: true   # Error hone ke baad vi agle step pe jaye
+
 
       # ==========================================
       # GO DEPENDENCY SCAN
       # ==========================================
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
 
+      - name: Install Go-Vulnerability Check
+        run: go install golang.org/x/vuln/cmd/govulncheck@1.9
+
+      - name: Run Go-Vulnerability Check
+        working-directory: backend
+        run: govulncheck ./... | tee ../reports/backend-govulncheck.txt
+        # continue-on-error: true
   
 
      
       # ==========================================
       # UPLOAD SECURITY REPORTS
       # ==========================================
-
       - name: Upload Dependency Scan Reports
         if: always()
         uses: actions/upload-artifact@v7
