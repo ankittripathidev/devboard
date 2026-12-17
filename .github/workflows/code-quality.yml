@@ -1,23 +1,31 @@
 # ==============================================================================
-# Goal (1) ━━━ I have to do SAST (Static Application Security Test) for my code
+# Goal (1) ━━━ Code Quality & SAST (Static Application Security Testing)
 # ==============================================================================
 
-name: Code-Quality
+name: Code-Quality-and-SAST
 
 on:
-  workflow_call:  # You can call this workflow before/after any other workflows
+  workflow_call:
 
 jobs:
-  sast:
+  # ============================================================================
+  # CODE QUALITY
+  # ============================================================================
+
+  code-quality:
+    name: Code Quality
     runs-on: ubuntu-latest
 
     steps:
-      # Code Clone
+      # CHECKOUT CODE
       - name: Checkout Code
         uses: actions/checkout@v7
 
-      # FrontEnd
-      # Setup Node.js
+      # ------------------------------------------------------------------------
+      # FRONTEND
+      # ------------------------------------------------------------------------
+
+      # SETUP NODE.JS
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
@@ -25,25 +33,28 @@ jobs:
           cache: npm
           cache-dependency-path: ./frontend/package-lock.json
 
-      # Install Dependencies
+      # INSTALL DEPENDENCIES
       - name: Install npm Packages
         run: npm ci
         working-directory: ./frontend
 
-      # Lint
+      # ESLINT
       - name: Run Linter
         run: npm run lint
         working-directory: ./frontend
 
-      # BackEnd
-      # Setup Go
+      # ------------------------------------------------------------------------
+      # BACKEND
+      # ------------------------------------------------------------------------
+
+      # SETUP GO
       - name: Setup Go
         uses: actions/setup-go@v7
         with:
           go-version-file: ./backend/go.mod
           cache-dependency-path: ./backend/go.sum
 
-      # Check Go Formatting
+      # CHECK GO FORMATTING
       - name: Check Go Formatting
         run: |
           if [ -n "$(gofmt -l .)" ]; then
@@ -53,14 +64,45 @@ jobs:
           fi
         working-directory: ./backend
 
-      # Lint
+      # GOLANGCI-LINT
       - name: Go-lang Linter
         uses: golangci/golangci-lint-action@v9
         with:
           version: v2.13
           working-directory: ./backend
 
-      # Go Vet
+      # GO VET
       - name: Run Go Vet
         run: go vet ./...
         working-directory: ./backend
+
+
+  # ============================================================================
+  # SAST - STATIC APPLICATION SECURITY TESTING
+  # ============================================================================
+  sast:
+    name: SAST - CodeQL
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      security-events: write
+
+    steps:
+      # CHECKOUT CODE
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      # INITIALIZE CODEQL
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript, go
+
+      # BUILD CODE
+      - name: Autobuild
+        uses: github/codeql-action/autobuild@v4
+
+      # PERFORM SECURITY ANALYSIS
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4

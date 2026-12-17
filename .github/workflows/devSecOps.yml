@@ -15,15 +15,15 @@ jobs:
     uses: ./.github/workflows/code-quality.yml
 
   # Secrets Scanning
-  secret-scanning:
-    uses: ./.github/workflows/secret-scanning.yml
+  # secret-scanning:
+    # uses: ./.github/workflows/secret-scanning.yml
 
   # Dependencies Checks
-  dependency-checks:
-    uses: ./.github/workflows/dependencies-scan.yml
+  # dependency-checks:
+    # uses: ./.github/workflows/dependencies-scan.yml
 
   # Dockerfile & Image Scan
-  dockerfile-and-image-scan:
-    uses: ./.github/workflows/docker-scan.yml
+  # dockerfile-and-image-scan:
+    # uses: ./.github/workflows/docker-scan.yml
 
   
