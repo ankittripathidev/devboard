@@ -1,36 +1,39 @@
 # =============================================================================
-# Goal (4) ━━━ To ensure the docker files & docker images are security Tested
+# Goal (4) ━━━ To ensure the Dockerfiles are security tested
 # =============================================================================
 
 name: Docker Scan
 
 on:
-  workflow_call: 
+  workflow_call:
 
 jobs:
   docker-file-lint-and-scan:
+    name: Dockerfile Lint - ${{ matrix.folders }}
     runs-on: ubuntu-latest
+
     strategy:
       fail-fast: false
       matrix:
-        folders: ['frontend', "backend"]
+        folders: ["frontend", "backend"]
 
     steps:
+      # CHECKOUT CODE
       - name: Checkout Code
         uses: actions/checkout@v7
 
-      - name: ${{matrix.folders}} Dockerfile Linting
+      # DOCKERFILE LINTING
+      - name: ${{ matrix.folders }} Dockerfile Linting
         uses: hadolint/hadolint-action@v3.3.0
         with:
-          dockerfile: ${{ matrix.folders}}/Dockerfile
+          dockerfile: ${{ matrix.folders }}/Dockerfile
+          failure-threshold: warning
 
-    
 
-   
-
+      # **** Without Matrix Approach ******** #    
       # - name: Dockerfile Linting
-        # uses: hadolint/hadolint-action@v3.3.0
-        # with:
-          # dockerfile: Dockerfile
-          # recursive: true     # Finds all Dockerfiles in subdirectories
-          # failure-threshold: warning    # Fails on 'error' or 'warning'
+      # uses: hadolint/hadolint-action@v3.3.0
+      # with:
+      # dockerfile: Dockerfile
+      # recursive: true     # Finds all Dockerfiles in subdirectories
+      # failure-threshold: warning    # Fails on 'error' or 'warning'
