@@ -10,13 +10,27 @@ on:
 jobs:
   docker-file-lint-and-scan:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        folders: ['frontend', "backend"]
+
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
 
-      - name: Dockerfile Linting
+      - name: ${{matrix.folders}} Dockerfile Linting
         uses: hadolint/hadolint-action@v3.3.0
         with:
-          dockerfile: Dockerfile
-          recursive: true     # Finds all Dockerfiles in subdirectories
-          failure-threshold: warning    # Fails on 'error' or 'warning'
+          dockerfile: ${{ matrix.folders}}/Dockerfile
+
+    
+
+   
+
+      # - name: Dockerfile Linting
+        # uses: hadolint/hadolint-action@v3.3.0
+        # with:
+          # dockerfile: Dockerfile
+          # recursive: true     # Finds all Dockerfiles in subdirectories
+          # failure-threshold: warning    # Fails on 'error' or 'warning'
