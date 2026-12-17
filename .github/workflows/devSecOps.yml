@@ -15,8 +15,8 @@ jobs:
     uses: ./.github/workflows/code-quality.yml
 
   # Secrets Scanning
-  # secret-scanning:
-    # uses: ./.github/workflows/secret-scanning.yml
+  secret-scanning:
+    uses: ./.github/workflows/secret-scanning.yml
 
   # Dependencies Checks
   # dependency-checks:
