@@ -30,7 +30,7 @@ jobs:
           failure-threshold: warning
 
 
-      # **** Without Matrix Approach ******** #    
+      # **** Without Matrix Approach ******** #
       # - name: Dockerfile Linting
       # uses: hadolint/hadolint-action@v3.3.0
       # with:
