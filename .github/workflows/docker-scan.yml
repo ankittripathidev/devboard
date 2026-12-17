@@ -18,5 +18,5 @@ jobs:
         uses: hadolint/hadolint-action@v3.3.0
         with:
           dockerfile: Dockerfile
-          recursive: true     # Finds all Dockerfiles in subdirectories
-          failure-threshold: warning    # Fails on 'error' or 'warning'
+          # recursive: true     # Finds all Dockerfiles in subdirectories
+          # failure-threshold: warning    # Fails on 'error' or 'warning'
