@@ -1,7 +1,7 @@
 # ============================================================
 # Stage 1: Build React/Vite Application
 # ============================================================
-FROM node:24-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
@@ -17,8 +17,7 @@ RUN npm run build
 # ============================================================
 # Stage 2: Production Server (Caddy)
 # ============================================================
-# FROM caddy:2-alpine
-FROM caddy:2.11.9-alpine
+FROM caddy:2-alpine
 
 # Copy production build
 COPY --from=builder /app/dist /usr/share/caddy
