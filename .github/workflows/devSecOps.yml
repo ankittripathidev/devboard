@@ -25,5 +25,6 @@ jobs:
   # Dockerfile Security Tested
   dockerfile-tested-and-image-scan:
     uses: ./.github/workflows/docker-scan.yml
+    secrets: inherit
 
   
