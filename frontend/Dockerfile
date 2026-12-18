@@ -17,7 +17,8 @@ RUN npm run build
 # ============================================================
 # Stage 2: Production Server (Caddy)
 # ============================================================
-FROM caddy:2-alpine
+# FROM caddy:2-alpine
+FROM caddy:2.11.9-alpine
 
 # Copy production build
 COPY --from=builder /app/dist /usr/share/caddy
