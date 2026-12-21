@@ -19,7 +19,7 @@ jobs:
       # True will stop other matrix jobs when one fails.
       fail-fast: false
       matrix:
-        go-ver: ["1.24", "1.25", "1.26"]
+        go-ver: ["1.22", "1.23", "1.24"]
 
     steps:
       - name: Checkout Code
