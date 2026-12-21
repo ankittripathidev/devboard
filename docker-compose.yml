@@ -1,0 +1,101 @@
+services:
+  # ==========================================================
+  # FRONTEND + NGINX REVERSE PROXY
+  # ==========================================================
+
+  frontend:
+    image: ankittripathidocker/devboard-frontend:${IMAGE_TAG:-latest}
+    container_name: devboard-frontend
+
+    build:
+      context: ./frontend
+
+    ports:
+      - "80:80"
+
+    depends_on:
+      - backend
+
+    networks:
+      - frontend-network
+
+    restart: unless-stopped
+
+
+  # ==========================================================
+  # GO BACKEND
+  # ==========================================================
+
+  backend:
+    image: ankittripathidocker/devboard-backend:${IMAGE_TAG:-latest}
+    container_name: devboard-backend
+
+    build:
+      context: ./backend
+
+    environment:
+      PORT: "8080"
+      POSTGRES_URL: ${POSTGRES_URL}
+
+    expose:
+      - "8080"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    networks:
+      - frontend-network
+      - database-network
+
+    restart: unless-stopped
+
+
+  # ==========================================================
+  # POSTGRES DATABASE
+  # ==========================================================
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: devboard-postgres
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init/postgres:/docker-entrypoint-initdb.d:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+    networks:
+      - database-network
+
+    restart: unless-stopped
+
+
+# ============================================================
+# PERSISTENT STORAGE
+# ============================================================
+
+volumes:
+  pgdata:
+
+
+# ============================================================
+# PRIVATE NETWORKS
+# ============================================================
+
+networks:
+  frontend-network:
+    driver: bridge
+
+  database-network:
+    driver: bridge
