@@ -59,7 +59,7 @@ jobs:
         with:
           context: ./frontend
           push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/devBoard-frontend:latest
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-pratice-frontend:latest
 
   # ==========================================
   # JOB 2: BACKEND BUILD
@@ -118,7 +118,7 @@ jobs:
         with:
           context: ./backend
           push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/devBoard-backend:latest
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-pratice-backend:latest
 
   # ==========================================
   # JOB 3: DEPLOY
