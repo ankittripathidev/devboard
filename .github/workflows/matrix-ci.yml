@@ -10,13 +10,15 @@ on:
   push:
     branches:
       - feature/matrix-docker-build
+
+    # Run Github Action Workflow when any files changes inside frontend & backend folder only
     # paths:
-    # Run Github Action Workflow when any files changes inside frontend & backend
     # - "frontend/**"
     # - "backend/**"
 
     # Excludes GitHub Actions workflow file changes from triggering the CI workflow.
-    # - '!.github/workflows/**'
+    paths: 
+     - '!.github/workflows/**'
 
 # Jobs
 jobs:
