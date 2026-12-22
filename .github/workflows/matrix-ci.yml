@@ -16,7 +16,8 @@ on:
     # - "frontend/**"
     # - "backend/**"
 
-    # Excludes GitHub Actions workflow file changes from triggering the CI workflow.
+    # Excludes GitHub Actions workflow file changes from triggering
+    # Changes only to .github/workflows/** do not trigger the workflow.
     paths: 
      - '!.github/workflows/**'
 
