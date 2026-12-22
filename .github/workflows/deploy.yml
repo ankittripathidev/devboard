@@ -10,7 +10,8 @@ on:
 jobs:
   deploy:
     name: Deploy DevBoard to EC2
-    runs-on: self-hosted
+    # Deploy to Self-Hosted-Runner
+    runs-on: self-hosted 
 
     steps:
       # CHECKOUT CODE
