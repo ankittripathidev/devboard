@@ -51,18 +51,18 @@ jobs:
 
 
   # (6) BUILD & PUSH DOCKER IMAGES
-  # docker-push:
-    # name: Build & Push Docker Images
+  docker-push:
+    name: Build & Push Docker Images
 
-    # needs:
-      # - code-quality-tests
-      # - secret-scanning
-      # - dependency-scan
-      # - docker-scan
-      # - sonarqube-scan
+    needs:
+      - code-quality-tests
+      - secret-scanning
+      - dependency-scan
+      - docker-scan
+      - sonarqube-scan
       
-    # uses: ./.github/workflows/docker-push.yml
-    # secrets: inherit
+    uses: ./.github/workflows/docker-push.yml
+    secrets: inherit
 
 
   # ==============================================
