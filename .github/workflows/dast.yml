@@ -1,0 +1,38 @@
+# =================================================================================================================
+# Goal (8) ━━━ DAST (Dynamic Application Security Testing) – Identify OWASP Top 10 Issues in My Running Application
+# ==================================================================================================================
+
+name: DAST-OWASP-ZAP
+
+on:
+  workflow_call:
+
+jobs:
+  dast-scan:
+    name: OWASP ZAP DAST Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      # CHECKOUT CODE
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      # WAIT FOR APPLICATION
+      - name: Wait for Application
+        env:
+          TARGET_URL: ${{ vars.EC2_HOST }}
+        run: |
+          until curl -fsS "$TARGET_URL" -o /dev/null; do
+            echo "Waiting for application..."
+            sleep 5
+          done
+
+      # OWASP ZAP BASELINE SCAN
+      - name: OWASP ZAP Baseline Scan
+        uses: zaproxy/action-baseline@v0.15.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          target: ${{ vars.EC2_HOST}}
+          fail_action: false
+          allow_issue_writing: false
+          artifact_name: owasp-zap-dast-report
