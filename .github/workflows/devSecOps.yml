@@ -68,12 +68,12 @@ jobs:
   # ==============================================
   #  (7) CD (Continuous Deployment) DEPLOY TO EC2
   # ==============================================
-  # deploy:
-    # name: Deploy DevBoard to EC2
-    # needs:
-      # - docker-push
-    # uses: ./.github/workflows/deploy.yml
-    # secrets: inherit
+  deploy:
+    name: Deploy DevBoard to EC2
+    needs:
+      - docker-push
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit
 
 
   # ==============================================
