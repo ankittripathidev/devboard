@@ -37,10 +37,10 @@ jobs:
 
 
   # (4) DOCKER SECURITY SCAN
-  # docker-scan:
-    # name: Docker Security Scan
-    # uses: ./.github/workflows/docker-scan.yml
-    # secrets: inherit
+  docker-scan:
+    name: Docker Security Scan
+    uses: ./.github/workflows/docker-scan.yml
+    secrets: inherit
 
 
   # (5) SONARQUBE ANALYSIS
