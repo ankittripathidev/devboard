@@ -31,9 +31,9 @@ jobs:
 
 
   # (3) DEPENDENCY SECURITY SCAN
-  # dependency-scan:
-    # name: Dependency Security Scan
-    # uses: ./.github/workflows/dependencies-scan.yml
+  dependency-scan:
+    name: Dependency Security Scan
+    uses: ./.github/workflows/dependencies-scan.yml
 
 
   # (4) DOCKER SECURITY SCAN
