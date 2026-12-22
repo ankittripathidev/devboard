@@ -1,0 +1,41 @@
+# ==============================================================
+# Goal (7) ━━━ Deploy Docker Images to EC2 after Successful CI
+# ==============================================================
+
+name: Continuous-Deployment
+
+on:
+  workflow_call:
+
+jobs:
+  deploy:
+    name: Deploy DevBoard to EC2
+    runs-on: self-hosted
+
+    steps:
+      # CHECKOUT CODE
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      # CONFIGURE ENVIRONMENT VARIABLES
+      - name: Setup Environment File (Copy env.example to Main env)
+        run: cp .env.example .env
+
+      # DOCKER LOGIN
+      - name: Docker Login [Setup]
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # PULL LATEST DOCKER IMAGES
+      - name: Pull Docker Images
+        run: docker compose pull
+
+      # DEPLOY APPLICATION 
+      - name: Deploy with Docker Compose
+        run: docker compose up -d
+
+      # VERIFY DEPLOYMENT
+      - name: Verify Deployment
+        run: docker compose ps
