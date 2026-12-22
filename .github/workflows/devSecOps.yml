@@ -1,0 +1,86 @@
+# ================================================
+# DevBoard ━━━ Complete DevSecOps CI/CD Pipeline
+# ================================================
+
+name: DevSecOps-Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+# GLOBAL PERMISSIONS
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  # =======================================
+  # CI (Continuous Integration)
+  # =======================================
+  # (1) CODE QUALITY & TESTING
+  code-quality-tests:
+    name: Code Quality & Testing
+    uses: ./.github/workflows/code-quality-tests.yml
+
+
+  # (2) SECRET SCANNING
+  # secret-scanning:
+    # name: Secret Scanning
+    # uses: ./.github/workflows/secret-scanning.yml
+
+
+  # (3) DEPENDENCY SECURITY SCAN
+  # dependency-scan:
+    # name: Dependency Security Scan
+    # uses: ./.github/workflows/dependencies-scan.yml
+
+
+  # (4) DOCKER SECURITY SCAN
+  # docker-scan:
+    # name: Docker Security Scan
+    # uses: ./.github/workflows/docker-scan.yml
+    # secrets: inherit
+
+
+  # (5) SONARQUBE ANALYSIS
+  # sonarqube-scan:
+    # name: SonarQube Analysis
+    # uses: ./.github/workflows/sonarqube-scan.yml
+    # secrets: inherit
+
+
+  # (6) BUILD & PUSH DOCKER IMAGES
+  # docker-push:
+    # name: Build & Push Docker Images
+
+    # needs:
+      # - code-quality-tests
+      # - secret-scanning
+      # - dependency-scan
+      # - docker-scan
+      # - sonarqube-scan
+      
+    # uses: ./.github/workflows/docker-push.yml
+    # secrets: inherit
+
+
+  # ==============================================
+  #  (7) CD (Continuous Deployment) DEPLOY TO EC2
+  # ==============================================
+  # deploy:
+    # name: Deploy DevBoard to EC2
+    # needs:
+      # - docker-push
+    # uses: ./.github/workflows/deploy.yml
+    # secrets: inherit
+
+
+  # ==============================================
+  # (8) - DAST (OWASP ZAP)
+  # ==============================================
+  # dast-scan:
+    # name: DAST - OWASP ZAP
+    # needs:
+      # - deploy
+    # uses: ./.github/workflows/dast.yml
