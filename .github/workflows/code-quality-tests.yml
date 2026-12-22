@@ -1,0 +1,113 @@
+# ================================================================================
+# Goal (1) ━━━ Code Quality, Testing & SAST (Static Application Security Testing)
+# ================================================================================
+
+name: Code-Quality-and-Testing
+
+on:
+  workflow_call:
+
+jobs:
+  # ================================
+  # CODE QUALITY & TESTING
+  # ================================
+
+  code-quality-tests:
+    name: Code Quality & Testing
+    runs-on: ubuntu-latest
+
+    steps:
+      # CHECKOUT CODE
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      # ==========================
+      # FRONTEND SETUP
+      # ===========================
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # INSTALL FRONTEND DEPENDENCIES
+      - name: Install Frontend Dependencies
+        run: npm ci
+        working-directory: ./frontend
+
+      # FRONTEND LINTING
+      - name: Run Frontend Linter
+        run: npm run lint
+        working-directory: ./frontend
+
+      # FRONTEND TESTING
+      - name: Run Frontend Tests
+        run: npm run test
+        working-directory: ./frontend
+
+      # =============================
+      #  BACKEND SETUP
+      # ==============================
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+
+      # GO FORMATTING
+      - name: Check Go Formatting
+        working-directory: ./backend
+        run: |
+          if [ -n "$(gofmt -l .)" ]; then
+            echo "Go formatting issues found!"
+            gofmt -l .
+            exit 1
+          fi
+
+      # GO LINTING
+      - name: Go Linter
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.13
+          working-directory: ./backend
+
+      # GO VET
+      - name: Run Go Vet
+        run: go vet ./...
+        working-directory: ./backend
+
+      # BACKEND TESTING
+      - name: Run Backend Tests
+        run: go test -v -race ./...
+        working-directory: ./backend
+
+  # =====================================
+  # SAST - CODE QUALITY
+  # =====================================
+  code-quality:
+    name: SAST - CodeQL
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      security-events: write
+
+    steps:
+      # CHECKOUT CODE
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      # INITIALIZE CODEQL
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript, go
+      
+      # BUILD CODE
+      - name: Autobuild
+        uses: github/codeql-action/autobuild@v4
+      
+      # PERFORM SECURITY ANALYSIS
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
